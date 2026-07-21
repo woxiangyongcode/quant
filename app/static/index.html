@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>会议记录</title>
+    <link rel="stylesheet" href="/static/styles.css">
+  </head>
+  <body>
+    <main>
+      <header>
+        <p class="eyebrow">MEETING SCRIBE</p>
+        <h1>会议记录</h1>
+        <p class="lede">区分每位发言人，整理可追溯的会议纪要。</p>
+      </header>
+      <section class="upload-panel" aria-label="上传会议音频">
+        <form id="upload-form">
+          <label class="file-drop" for="audio">
+            <input id="audio" name="audio" type="file" accept="audio/wav,audio/mpeg,audio/mp4,audio/flac,audio/ogg" required>
+            <span id="file-name">选择会议录音</span>
+            <small>WAV、MP3、M4A、FLAC、OGG</small>
+          </label>
+          <button type="submit">生成纪要</button>
+        </form>
+        <p id="status" role="status"></p>
+      </section>
+      <section id="result" hidden>
+        <div class="summary-grid">
+          <article><h2>会议摘要</h2><p id="summary"></p></article>
+          <article><h2>行动项</h2><ul id="actions"></ul></article>
+        </div>
+        <article class="document"><h2>校对后记录</h2><pre id="corrected"></pre></article>
+        <article class="document"><h2>原始逐字稿</h2><div id="transcript"></div></article>
+      </section>
+    </main>
+    <script src="/static/app.js"></script>
+  </body>
+</html>
